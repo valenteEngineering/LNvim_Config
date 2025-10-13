@@ -7,7 +7,7 @@ vim.api.nvim_create_autocmd("UIEnter", {
 	callback = function()
 		local view = require("nvim-tree.view")
 		if view.is_visible() then
-			require("nvim-tree.api").tree.resize({ width = 30 })
+			require("nvim-tree.api").tree.resize({ width = 60 })
 		end
 	end,
 })
@@ -34,7 +34,7 @@ nvimtree.setup({
 		sorter = "case_sensitive",
 	},
 	view = {
-		width = 30,
+		width = 60,
 	},
 
 	on_attach = on_attach,

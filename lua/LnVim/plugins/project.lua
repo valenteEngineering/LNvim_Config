@@ -19,20 +19,20 @@ function M.setup()
 		--print("--starting projects")
 		local project_root = vim.fn.getcwd()
 		if not project_root or project_root == "" then
-			--print("Error: Not inside a recognized project.")
+			print("Error: Not inside a recognized project.")
 			return
 		end
 
 		local config_path = project_root .. "/.nvim-project"
 
 		if vim.fn.filereadable(config_path) == 0 then
-			--print("Error: No .nvim-project file found in the project root.")
+			print("Error: No .nvim-project file found in the project root.")
 			return
 		end
 
 		local file = io.open(config_path, "r")
 		if not file then
-			--print("Error: Could not open .nvim-project file.")
+			print("Error: Could not open .nvim-project file.")
 			return
 		end
 		local content = file:read("*a")
@@ -40,12 +40,12 @@ function M.setup()
 
 		local ok, config = pcall(vim.fn.json_decode, content)
 		if not ok or type(config) ~= "table" then
-			--print("Error: Failed to parse JSON from .nvim-project file.")
+			print("Error: Failed to parse JSON from .nvim-project file.")
 			return
 		end
 
-		--print("DEBUG: Printing the entire 'config' table parsed from JSON:")
-		--vim.print(config)
+		--		print("DEBUG: Printing the entire 'config' table parsed from JSON:")
+		--		vim.print(config)
 
 		local build_cmd = config.project_build_command
 		local build_dir = config.project_work_dir

@@ -382,4 +382,23 @@ require("lazy").setup({
 			-- No real config needed for direnv.vim, it works out of the box
 		end,
 	},
+
+	-- Markdown Terminal viewer
+	{
+		"ellisonleao/glow.nvim",
+		config = true,
+		cmd = "Glow",
+	},
+
+	-- Markdown web viewer
+	-- in your plugins.lua or similar file
+	{
+		"iamcco/markdown-preview.nvim",
+		cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+		build = "cd app && npm install",
+		init = function()
+			vim.g.mkdp_filetypes = { "markdown" }
+		end,
+		ft = { "markdown" },
+	},
 })
