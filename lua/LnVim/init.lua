@@ -55,3 +55,6 @@ vim.api.nvim_create_autocmd("VimEnter", {
 		end
 	end,
 })
+
+vim.opt.textwidth = 0
+vim.opt.wrap = false

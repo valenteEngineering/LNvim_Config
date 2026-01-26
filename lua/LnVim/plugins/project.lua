@@ -17,6 +17,7 @@ function M.setup()
 
 	vim.keymap.set("n", "<leader>b", function()
 		--print("--starting projects")
+		vim.cmd("wa")
 		local project_root = vim.fn.getcwd()
 		if not project_root or project_root == "" then
 			print("Error: Not inside a recognized project.")
