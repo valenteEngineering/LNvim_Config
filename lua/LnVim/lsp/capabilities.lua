@@ -1,8 +1,6 @@
 -- ~/.config/nvim/lua/LnVim/lsp/settings.lua
 
-local M = {}
-
 -- Set up capabilities with nvim-cmp
-M.capabilities = require('cmp_nvim_lsp').default_capabilities()
+local capabilities = require('blink.cmp').get_lsp_capabilities()
 
-return M
+return capabilities
