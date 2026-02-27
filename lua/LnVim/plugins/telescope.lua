@@ -68,20 +68,28 @@ vim.keymap.set("n", "<leader>cc", map_split_actions(builtin.colorscheme), { desc
 
 -- Define your project's important directories.
 local project_hotlist = {
+	--{
+	--	display = "YOCTO_BUILD_DIR",
+	--	path = "/home/lentils/VasRf_YoctoBuild/build-imx8mm-lpddr4-evk/tmp/deploy/images/imx8mm-lpddr4-evk",
+	--},
+	--{
+	--	display = "YOCTO_KERNEL_DIR",
+	--	path = "/home/lentils/VasRf_YoctoBuild/build-imx8mm-lpddr4-evk/tmp/work-shared/imx8mm-lpddr4-evk/kernel-source",
+	--},
+	--{ display = "ATTOLLO_META_LAYER", path = "/home/lentils/VasRf_YoctoBuild/sources/meta-attolloVasRf" },
+	--{
+	--	display = "YOCTO_MEDIA_DRIVERS",
+	--	path = "/home/lentils/VasRf_YoctoBuild/build-imx8mm-lpddr4-evk/tmp/work-shared/imx8mm-lpddr4-evk/kernel-source/drivers/media",
+	--},
+	--{ display = "META_SOURCES", path = "/home/lentils/VasRf_YoctoBuild/sources" },
 	{
-		display = "YOCTO_BUILD_DIR",
-		path = "/home/lentils/VasRf_YoctoBuild/build-imx8mm-lpddr4-evk/tmp/deploy/images/imx8mm-lpddr4-evk",
+		display = "CHAOS_SOURCE_DIR",
+		path = "/home/alex.valente/Code/chaotic",
 	},
 	{
-		display = "YOCTO_KERNEL_DIR",
-		path = "/home/lentils/VasRf_YoctoBuild/build-imx8mm-lpddr4-evk/tmp/work-shared/imx8mm-lpddr4-evk/kernel-source",
+		display = "HAVOC_SOURCE_DIR",
+		path = "/home/alex.valente/Code/havoc/",
 	},
-	{ display = "ATTOLLO_META_LAYER", path = "/home/lentils/VasRf_YoctoBuild/sources/meta-attolloVasRf" },
-	{
-		display = "YOCTO_MEDIA_DRIVERS",
-		path = "/home/lentils/VasRf_YoctoBuild/build-imx8mm-lpddr4-evk/tmp/work-shared/imx8mm-lpddr4-evk/kernel-source/drivers/media",
-	},
-	{ display = "META_SOURCES", path = "/home/lentils/VasRf_YoctoBuild/sources" },
 }
 
 -- The picker function for changing the current working directory

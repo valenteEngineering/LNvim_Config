@@ -5,27 +5,29 @@ local M = {}
 require("conform").setup({
 	formatters_by_ft = {
 		lua = { "stylua" },
-		python = { "ruff_format" }, -- Use ruff and isort for python
+		-- Match your pre-commit hooks exactly:
+		python = { "reorder-python-imports", "black" },
+		jsonnet = { "jsonnetfmt" },
 		cpp = { "clang-format" },
 		c = { "clang-format" },
-		-- You can add other languages here
-		-- javascript = { "prettier" },
 	},
 
-	-- Optional: Set up format on save
+	-- RECOMMENDED: Disable format_on_save for large codebases
+	-- to prevent unwanted massive diffs.
 	format_on_save = {
 		timeout_ms = 500,
 		lsp_fallback = true,
 	},
 })
 
--- Optional: Add a keymap to format the buffer manually
+-- KEYMAP: Now supports Range Formatting (Visual Mode)
+-- Highlighting a few lines and hitting <leader>f will only format those lines.
 vim.keymap.set({ "n", "v" }, "<leader>f", function()
 	require("conform").format({
 		lsp_fallback = true,
 		async = false,
-		timeout_ms = 500,
+		timeout_ms = 1000, -- Black can be slow on huge files
 	})
-end, { desc = "Format buffer" })
+end, { desc = "Format buffer or range" })
 
 return M
