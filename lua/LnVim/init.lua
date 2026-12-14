@@ -1,9 +1,17 @@
 require("LnVim.remap")
 require("LnVim.set")
+require("LnVim.aoc")
 --require("LnVim.lsp").setup()
 
 -- System Clipboard
 vim.o.clipboard = "unnamedplus"
+
+-- Python host for remote plugins (molten, jupytext).
+-- Dedicated venv: uv venv ~/.local/share/nvim/venv && uv pip install pynvim jupyter_client ipykernel nbformat jupytext pillow cairosvg pyperclip
+local nvim_venv_python = vim.fn.stdpath("data") .. "/venv/bin/python"
+if vim.uv.fs_stat(nvim_venv_python) then
+	vim.g.python3_host_prog = nvim_venv_python
+end
 
 -- Plugin Manager
 require("LnVim.lazy")
@@ -15,7 +23,11 @@ vim.g.loaded_netrwPlugin = 1
 -- enable 24-bit colour
 vim.opt.termguicolors = true
 
-vim.cmd.colorscheme("everforest")
+local ok_colorscheme = pcall(vim.cmd.colorscheme, "everforest")
+if not ok_colorscheme then
+	vim.notify("colorscheme 'everforest' not found, falling back to cyberdream", vim.log.levels.WARN)
+	pcall(vim.cmd.colorscheme, "cyberdream")
+end
 
 -- Add your global border customizations AFTER the colorscheme
 local border_color = "#FF8C00" -- A nice orange

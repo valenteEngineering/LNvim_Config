@@ -37,7 +37,7 @@ local disable_for_filetypes_set = {
 
 -- Create an autocommand that runs whenever you enter a window
 vim.api.nvim_create_autocmd("BufWinEnter", {
-	group = buffer_settings_group,
+	group = no_numbers_group,
 	pattern = "*", -- Run for all buffers
 	callback = function()
 		-- Check if the current buffer's filetype is in our disable list

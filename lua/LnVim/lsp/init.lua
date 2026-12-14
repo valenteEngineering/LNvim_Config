@@ -27,16 +27,24 @@ function M.setup()
 	require("mason").setup()
 	require("mason-lspconfig").setup({
 		ensure_installed = servers,
-		automatic_installation = true,
+		-- We enable servers ourselves below; don't auto-enable everything Mason has installed
+		-- (e.g. jdtls / kotlin_language_server pulled in by mason-tool-installer).
+		automatic_enable = false,
 	})
 
 	-- 5. Load the configurations and Enable the servers
 	for _, server in ipairs(servers) do
 		-- Try to load a custom config file (e.g., lua/LnVim/lsp/config/clangd.lua)
-		local has_config, _ = pcall(require, "LnVim.lsp.config." .. server)
+		local has_config, cfg = pcall(require, "LnVim.lsp.config." .. server)
 
-		-- If no custom config exists, we create a basic one so `enable` works
-		if not has_config then
+		if has_config and type(cfg) == "table" then
+			-- The config file returned a table (e.g. jsonnet_ls.lua): register it
+			vim.lsp.config(server, cfg)
+		elseif not has_config then
+			-- Surface real load errors; a missing file just means "use nvim-lspconfig defaults"
+			if type(cfg) == "string" and not cfg:find("module '.-' not found") then
+				vim.notify("LSP config for " .. server .. " failed to load:\n" .. cfg, vim.log.levels.ERROR)
+			end
 			vim.lsp.config(server, {})
 		end
 

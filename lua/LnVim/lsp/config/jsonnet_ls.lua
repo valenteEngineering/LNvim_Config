@@ -1,6 +1,6 @@
 -- This table is what vim.lsp.config("jsonnet_ls", ...) will use
 return {
-	filetypes = { "jsonnet", "libsonnet" },
+	filetypes = { "jsonnet" }, -- .libsonnet files already get filetype "jsonnet"
 	root_markers = { ".git", "jsonnetfile.json" },
 	settings = {
 		ext_vars = {},

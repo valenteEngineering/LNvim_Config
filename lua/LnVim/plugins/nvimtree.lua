@@ -5,9 +5,11 @@ local nvimtree = require("nvim-tree")
 -- Force NvimTree to its configured width after startup
 vim.api.nvim_create_autocmd("UIEnter", {
 	callback = function()
-		local view = require("nvim-tree.view")
-		if view.is_visible() then
-			require("nvim-tree.api").tree.resize({ width = 60 })
+		-- Set the window width directly: api.tree.resize({ width = ... }) is broken
+		-- in nvim-tree 1.18.0 (calls view.configure_width, which no longer exists)
+		local winid = require("nvim-tree.api").tree.winid()
+		if winid then
+			vim.api.nvim_win_set_width(winid, 60)
 		end
 	end,
 })

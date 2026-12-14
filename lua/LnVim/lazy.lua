@@ -3,7 +3,7 @@
 -- This is the bootstrap script for lazy.nvim.
 -- It will automatically install lazy.nvim if it's not already present.
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
 	vim.fn.system({
 		"git",
 		"clone",
@@ -139,6 +139,13 @@ require("lazy").setup({
 				borderless_telescope = true,
 			})
 		end,
+	},
+
+	-- Everforest: the default colorscheme applied in LnVim/init.lua
+	{
+		"sainnhe/everforest",
+		lazy = false,
+		priority = 1000,
 	},
 
 	{
@@ -383,7 +390,7 @@ require("lazy").setup({
 	{
 		"ryanmsnyder/toggleterm-manager.nvim",
 		dependencies = {
-			"akinsho/nvim-toggleterm.lua",
+			"akinsho/toggleterm.nvim",
 			"nvim-telescope/telescope.nvim",
 			"nvim-lua/plenary.nvim", -- only needed because it's a dependency of telescope
 		},
@@ -455,7 +462,6 @@ require("lazy").setup({
 		"saghen/blink.cmp",
 		dependencies = {
 			"rafamadriz/friendly-snippets",
-			"supermaven-inc/supermaven-nvim", -- add this
 		},
 		version = "*",
 		opts = {
@@ -471,14 +477,7 @@ require("lazy").setup({
 			},
 			signature = { enabled = true },
 			sources = {
-				default = { "lsp", "path", "snippets", "buffer", "supermaven" },
-				providers = {
-					supermaven = {
-						name = "supermaven",
-						module = "blink.compat.source",
-						score_offset = 100, -- prioritize it at the top
-					},
-				},
+				default = { "lsp", "path", "snippets", "buffer" },
 			},
 		},
 		opts_extend = { "sources.default" },
@@ -543,7 +542,8 @@ require("lazy").setup({
 		-- We disable the automated rocks installation because it's failing
 		build = false,
 		opts = {
-			backend = "kitty", -- or "ueberzug" / "wezterm"
+			backend = "kitty", -- Ghostty implements the kitty graphics protocol
+			processor = "magick_cli", -- use the ImageMagick CLI (brew) instead of the magick luarock
 			integrations = {
 				markdown = {
 					enabled = true,
@@ -578,27 +578,6 @@ require("lazy").setup({
 			-- Mark symbols (Nerd Font recommended)
 			vim.g.SignatureMarkText = "󰧞"
 			vim.g.SignatureMarkerText = "󰧞"
-		end,
-	},
-
-	-- Supermaven for ai Autocompletion
-	{
-		"supermaven-inc/supermaven-nvim",
-		lazy = false,
-		config = function()
-			require("supermaven-nvim").setup({
-				keymaps = {
-					accept_suggestion = "<Tab>",
-					clear_suggestion = "<C-]>",
-					accept_word = "<C-j>",
-				},
-				ignore_filetypes = { "TelescopePrompt" },
-				color = {
-					suggestion_color = "#888888",
-					cterm = 244,
-				},
-				disable_inline_completion = false, -- keep ghost text on
-			})
 		end,
 	},
 
@@ -652,17 +631,20 @@ require("lazy").setup({
 			vim.api.nvim_create_user_command("PeekOpen", require("peek").open, {})
 			vim.api.nvim_create_user_command("PeekClose", require("peek").close, {})
 
-			-- Render standalone .mmd files to PNG via mmdc + image.nvim
+			-- Render standalone .mmd files to SVG via mmdc and open in the default browser
 			vim.api.nvim_create_user_command("MermaidPreview", function()
 				local file = vim.fn.expand("%:p")
 				if not file:match("%.mmd$") then
 					vim.notify("Not a .mmd file", vim.log.levels.WARN)
 					return
 				end
-				local out = "/tmp/mermaid_preview.png"
+				local out = "/tmp/mermaid_preview.svg"
 				local dir = vim.fn.fnamemodify(file, ":h")
 				local pconf = vim.fn.findfile("puppeteer-config.json", dir .. ";")
-				local pflag = pconf ~= "" and (" -p " .. vim.fn.shellescape(pconf)) or ""
+				if pconf == "" then
+					pconf = vim.fn.stdpath("config") .. "/puppeteer-config.json"
+				end
+				local pflag = " -p " .. vim.fn.shellescape(pconf)
 				local cmd =
 					string.format("mmdc -i %s -o %s -t dark -b transparent%s", vim.fn.shellescape(file), out, pflag)
 				local result = vim.fn.system(cmd)
@@ -670,11 +652,9 @@ require("lazy").setup({
 					vim.notify("mmdc failed: " .. result, vim.log.levels.ERROR)
 					return
 				end
-				vim.schedule(function()
-					vim.cmd("vsplit " .. out)
-					vim.notify("Mermaid rendered to " .. out)
-				end)
-			end, { desc = "Render .mmd to PNG and preview via image.nvim" })
+				vim.ui.open(out) -- `open` on macOS, xdg-open on Linux
+				vim.notify("Mermaid rendered to " .. out)
+			end, { desc = "Render .mmd to SVG with mmdc and open it in the browser" })
 		end,
 	},
 

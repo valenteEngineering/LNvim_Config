@@ -84,11 +84,11 @@ local project_hotlist = {
 	--{ display = "META_SOURCES", path = "/home/lentils/VasRf_YoctoBuild/sources" },
 	{
 		display = "CHAOS_SOURCE_DIR",
-		path = "/home/alex.valente/Code/chaotic",
+		path = vim.fn.expand("~/Code/chaotic"),
 	},
 	{
 		display = "HAVOC_SOURCE_DIR",
-		path = "/home/alex.valente/Code/havoc/",
+		path = vim.fn.expand("~/Code/havoc"),
 	},
 }
 
