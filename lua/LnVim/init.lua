@@ -1,6 +1,7 @@
 require("LnVim.remap")
 require("LnVim.set")
-require("LnVim.tools.aoc")
+-- One-off helpers (lua/LnVim/temp/*.lua, auto-loaded)
+require("LnVim.temp")
 --require("LnVim.lsp").setup()
 
 -- System Clipboard
