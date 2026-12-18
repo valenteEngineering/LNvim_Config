@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="assets/lentil.svg" width="220" alt="A single, hand-selected lentil">
+  <img src="assets/lentil.jpg" width="420" alt="A single, hand-selected lentil">
+  <br><sub><i>Fig. 1: a lentil. Artist's impression. Not to scale. Botanists have raised concerns.</i></sub>
 </p>
 
 <h1 align="center">Welcome to LNvim</h1>
@@ -386,7 +387,7 @@ which-key will tell you. Or open KeyPin with `<Space>kk`.
 ```
 ~/.config/nvim
 ├── init.lua                 → require("LnVim")
-├── assets/lentil.svg        → the mascot. do not remove the mascot.
+├── assets/lentil.jpg        → the mascot. do not remove the mascot.
 └── lua/LnVim
     ├── init.lua             → load order, colors, autocmds
     ├── lazy.lua             → every plugin spec
