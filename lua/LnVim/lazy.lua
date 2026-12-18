@@ -52,11 +52,14 @@ require("lazy").setup({
 				"markdown_inline",
 				"rust",
 				"toml",
+				"c",
+				"cpp",
+				"jsonnet",
 			})
 
 			-- Enable features per filetype
 			vim.api.nvim_create_autocmd("FileType", {
-				pattern = { "lua", "python", "json", "bash", "markdown", "rust", "toml" },
+				pattern = { "lua", "python", "json", "bash", "markdown", "rust", "toml", "c", "cpp", "jsonnet" },
 				callback = function()
 					-- pcall: parser may still be installing on a fresh machine
 					if pcall(vim.treesitter.start) then -- highlighting
