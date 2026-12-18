@@ -1,14 +1,14 @@
--- ~/.config/nvim/lua/LnVim/keypin/init.lua
+-- ~/.config/nvim/lua/LnVim/tools/keypin/init.lua
 --
 -- KeyPin: a pinned, context-aware key cheat-sheet pane.
 -- It sits in a split under the tab's sidebar (NvimTree, or the octo / diffview
 -- file panel in their review tabs), so it stays above the full-width terminal.
--- Content lives in LnVim/keypin/pages.lua.
+-- Content lives in LnVim/tools/keypin/pages.lua.
 
 local M = {}
 
-local PAGES_MOD = "LnVim.keypin.pages"
-local PAGES_FILE = vim.fn.stdpath("config") .. "/lua/LnVim/keypin/pages.lua"
+local PAGES_MOD = "LnVim.tools.keypin.pages"
+local PAGES_FILE = vim.fn.stdpath("config") .. "/lua/LnVim/tools/keypin/pages.lua"
 local STATE_FILE = vim.fn.stdpath("state") .. "/keypin.json"
 local MAX_HEIGHT = 18
 local ANCHORS = { NvimTree = true, DiffviewFiles = true, DiffviewFileHistory = true, octo_panel = true }

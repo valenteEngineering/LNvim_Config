@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/LnVim/branchdiff.lua
+-- ~/.config/nvim/lua/LnVim/tools/branchdiff.lua
 --
 -- Diffview against the right thing for the branch you are on:
 --   M.vs_pr_base()   <leader>gV  what this branch adds on top of its PR's base

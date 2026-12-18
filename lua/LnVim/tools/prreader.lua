@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/LnVim/prreader.lua
+-- ~/.config/nvim/lua/LnVim/tools/prreader.lua
 --
 -- Full-screen, rendered PR reader: title, description and conversation as real
 -- markdown (render-markdown.nvim) with images drawn inline (image.nvim, kitty

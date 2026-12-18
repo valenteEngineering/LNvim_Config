@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/LnVim/branchpr.lua
+-- ~/.config/nvim/lua/LnVim/tools/branchpr.lua
 --
 -- Status line label for the current branch, plus its open PR number if it has one:
 --     feature/foo  #235

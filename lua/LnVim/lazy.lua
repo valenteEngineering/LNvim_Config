@@ -430,7 +430,7 @@ require("lazy").setup({
 				mappings = (function()
 					local nav = {
 						next_comment = "`c", prev_comment = "~c",
-						-- threads: looping versions live in LnVim/octo_threads.lua
+						-- threads: looping versions live in LnVim/tools/octo_threads.lua
 						next_thread = "<Plug>(octo-next-thread)", prev_thread = "<Plug>(octo-prev-thread)",
 						select_next_entry = "`q", select_prev_entry = "~q",
 						select_last_entry = "`Q", select_first_entry = "~Q",
@@ -516,7 +516,7 @@ require("lazy").setup({
 	{
 		"sindrets/diffview.nvim",
 		cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory" },
-		-- movement: ` = forward, ~ = back for conflicts (hunks: LnVim/diffnav.lua)
+		-- movement: ` = forward, ~ = back for conflicts (hunks: LnVim/tools/diffnav.lua)
 		opts = function()
 			local a = require("diffview.actions")
 			local conflict = {
@@ -532,14 +532,14 @@ require("lazy").setup({
 			{
 				"<leader>gV",
 				function()
-					require("LnVim.branchdiff").vs_pr_base()
+					require("LnVim.tools.branchdiff").vs_pr_base()
 				end,
 				desc = "Diffview: Branch vs its PR base (else main)",
 			},
 			{
 				"<leader>gU",
 				function()
-					require("LnVim.branchdiff").vs_upstream()
+					require("LnVim.tools.branchdiff").vs_upstream()
 				end,
 				desc = "Diffview: Working tree vs remote branch",
 			},

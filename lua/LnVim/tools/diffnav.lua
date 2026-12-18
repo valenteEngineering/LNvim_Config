@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/LnVim/diffnav.lua
+-- ~/.config/nvim/lua/LnVim/tools/diffnav.lua
 --
 -- Hunk movement in diff windows (diffview, octo reviews, :diffthis):
 --   `c  next hunk   (instead of ]c)

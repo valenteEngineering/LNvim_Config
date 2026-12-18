@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/LnVim/keypin/pages.lua
+-- ~/.config/nvim/lua/LnVim/tools/keypin/pages.lua
 --
 -- KeyPin pages: the pinned key cheat-sheet that sits under NvimTree (or under the
 -- octo / diffview file panel in their tabs). Edit freely: saving this file

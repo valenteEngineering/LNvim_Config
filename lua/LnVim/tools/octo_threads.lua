@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/LnVim/octo_threads.lua
+-- ~/.config/nvim/lua/LnVim/tools/octo_threads.lua
 --
 -- Looping review-thread navigation for octo.nvim reviews.
 --   `t  next thread: rest of this file, then the next files with threads,

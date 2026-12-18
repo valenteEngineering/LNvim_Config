@@ -1,6 +1,6 @@
 require("LnVim.remap")
 require("LnVim.set")
-require("LnVim.aoc")
+require("LnVim.tools.aoc")
 --require("LnVim.lsp").setup()
 
 -- System Clipboard
@@ -16,20 +16,20 @@ end
 -- Plugin Manager
 require("LnVim.lazy")
 
--- Pinned, context-aware key cheat-sheet under NvimTree (pages: LnVim/keypin/pages.lua)
-require("LnVim.keypin").setup()
+-- Pinned, context-aware key cheat-sheet under NvimTree (pages: LnVim/tools/keypin/pages.lua)
+require("LnVim.tools.keypin").setup()
 
 -- ` / ~ hunk movement in diff windows
-require("LnVim.diffnav")
+require("LnVim.tools.diffnav")
 
 -- octo reviews: `t / ~t thread jumps that loop across files
-require("LnVim.octo_threads")
+require("LnVim.tools.octo_threads")
 
 -- <leader>gcm / :PRRead: full-screen rendered PR with images
-require("LnVim.prreader")
+require("LnVim.tools.prreader")
 
 -- <leader>gcx: deploy desk HIL tree + bench console in a new tab
-require("LnVim.hil")
+require("LnVim.tools.hil")
 
 -- Disable netrw at the very start of your init.lua
 vim.g.loaded_netrw = 1

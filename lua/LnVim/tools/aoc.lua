@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/LnVim/aoc.lua
+-- ~/.config/nvim/lua/LnVim/tools/aoc.lua
 -- Advent of Code helpers, backed by aoc-cli (cargo install aoc-cli).
 -- Session token lives in ~/.adventofcode.session
 

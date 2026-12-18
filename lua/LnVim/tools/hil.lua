@@ -1,4 +1,4 @@
--- ~/.config/nvim/lua/LnVim/hil.lua
+-- ~/.config/nvim/lua/LnVim/tools/hil.lua
 --
 -- <leader>gcx: deploy the desk HIL tree you are in to the bench (Mac mini +
 -- Jetson) and open the bench console full-window in a new tab.

@@ -114,13 +114,13 @@ require("lualine").setup({
 	sections = process_sections({
 		lualine_a = { "mode" },
 		lualine_b = {
-			-- branch + open PR number (LnVim/branchpr.lua), made loud on purpose
+			-- branch + open PR number (LnVim/tools/branchpr.lua), made loud on purpose
 			{
 				function()
-					return require("LnVim.branchpr").status()
+					return require("LnVim.tools.branchpr").status()
 				end,
 				cond = function()
-					return require("LnVim.branchpr").has_branch()
+					return require("LnVim.tools.branchpr").has_branch()
 				end,
 				color = { fg = colors.black, bg = colors.green, gui = "bold" },
 			},
@@ -162,7 +162,7 @@ require("lualine").setup({
 				lualine_a = {
 					{
 						function()
-							return require("LnVim.branchpr").status()
+							return require("LnVim.tools.branchpr").status()
 						end,
 						color = { fg = colors.black, bg = colors.green, gui = "bold" },
 					},
@@ -177,7 +177,7 @@ require("lualine").setup({
 				lualine_a = {
 					{
 						function()
-							return require("LnVim.branchpr").status()
+							return require("LnVim.tools.branchpr").status()
 						end,
 						color = { fg = colors.black, bg = colors.green, gui = "bold" },
 					},
