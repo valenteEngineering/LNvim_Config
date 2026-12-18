@@ -16,6 +16,21 @@ end
 -- Plugin Manager
 require("LnVim.lazy")
 
+-- Pinned, context-aware key cheat-sheet under NvimTree (pages: LnVim/keypin/pages.lua)
+require("LnVim.keypin").setup()
+
+-- ` / ~ hunk movement in diff windows
+require("LnVim.diffnav")
+
+-- octo reviews: `t / ~t thread jumps that loop across files
+require("LnVim.octo_threads")
+
+-- <leader>gcm / :PRRead: full-screen rendered PR with images
+require("LnVim.prreader")
+
+-- <leader>gcx: deploy desk HIL tree + bench console in a new tab
+require("LnVim.hil")
+
 -- Disable netrw at the very start of your init.lua
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1

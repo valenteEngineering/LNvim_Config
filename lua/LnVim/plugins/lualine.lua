@@ -114,7 +114,16 @@ require("lualine").setup({
 	sections = process_sections({
 		lualine_a = { "mode" },
 		lualine_b = {
-			"branch",
+			-- branch + open PR number (LnVim/branchpr.lua), made loud on purpose
+			{
+				function()
+					return require("LnVim.branchpr").status()
+				end,
+				cond = function()
+					return require("LnVim.branchpr").has_branch()
+				end,
+				color = { fg = colors.black, bg = colors.green, gui = "bold" },
+			},
 			{ "filename", file_status = true, path = 1 },
 			{ modified, color = { bg = colors.red } },
 			{
@@ -150,7 +159,14 @@ require("lualine").setup({
 		{
 			filetypes = { "NvimTree" },
 			sections = {
-				lualine_a = {},
+				lualine_a = {
+					{
+						function()
+							return require("LnVim.branchpr").status()
+						end,
+						color = { fg = colors.black, bg = colors.green, gui = "bold" },
+					},
+				},
 				lualine_b = {},
 				lualine_c = { nvim_tree_filename }, -- Use our new function here
 				lualine_x = {},
@@ -158,6 +174,14 @@ require("lualine").setup({
 				lualine_z = {}, -- Keep line number/percentage on the right
 			},
 			inactive_sections = {
+				lualine_a = {
+					{
+						function()
+							return require("LnVim.branchpr").status()
+						end,
+						color = { fg = colors.black, bg = colors.green, gui = "bold" },
+					},
+				},
 				lualine_c = { nvim_tree_filename },
 				lualine_z = {},
 			},

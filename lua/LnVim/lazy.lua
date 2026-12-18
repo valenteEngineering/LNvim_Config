@@ -105,6 +105,19 @@ require("lazy").setup({
 		end,
 	},
 
+	-- Structure/symbol outline navigator
+	{
+		"stevearc/aerial.nvim",
+		branch = "nvim-0.11",
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons",
+		},
+		config = function()
+			require("LnVim.plugins.aerial")
+		end,
+	},
+
 	-- Manager for ssh
 	{
 		"epheien/conn-manager.nvim",
@@ -368,6 +381,173 @@ require("lazy").setup({
 		},
 	},
 
+	-- PR review inside nvim (GitHub Enterprise via gh CLI auth)
+	-- In a review buffer: <localleader>ca comment, <localleader>sa suggest,
+	-- ]q / [q next/prev file, <localleader>vm mark viewed
+	{
+		"pwntester/octo.nvim",
+		cmd = "Octo",
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			"nvim-telescope/telescope.nvim",
+			"nvim-tree/nvim-web-devicons",
+		},
+		-- Two GHE instances: chaosinc.ghe.com + ghe-gov.chaosinc.com.
+		-- octo's github_hostname beats the git remote, so derive it from cwd's
+		-- origin, re-derive on :cd, and allow :OctoHost <host> to force one.
+		opts = function()
+			local ghe_hosts = { ["chaosinc.ghe.com"] = true, ["ghe-gov.chaosinc.com"] = true }
+			local default_host = "chaosinc.ghe.com"
+			local function host_for_cwd()
+				local url = vim.fn.systemlist({ "git", "remote", "get-url", "origin" })[1] or ""
+				local host = url:match("^https?://([^/]+)") or url:match("@([^:/]+)[:/]")
+				return (host and ghe_hosts[host]) and host or default_host
+			end
+			local function set_host(host)
+				require("octo.config").values.github_hostname = host
+			end
+			vim.api.nvim_create_autocmd("DirChanged", {
+				callback = function()
+					set_host(host_for_cwd())
+				end,
+			})
+			vim.api.nvim_create_user_command("OctoHost", function(o)
+				local host = o.args ~= "" and o.args or host_for_cwd()
+				set_host(host)
+				vim.notify("Octo host: " .. host)
+			end, {
+				nargs = "?",
+				complete = function()
+					return vim.tbl_keys(ghe_hosts)
+				end,
+			})
+			return {
+				github_hostname = host_for_cwd(),
+				picker = "telescope",
+				enable_builtin = true,
+				default_to_projects_v2 = false,
+				-- movement: ` = forward, ~ = back (instead of ] / [)
+				mappings = (function()
+					local nav = {
+						next_comment = "`c", prev_comment = "~c",
+						-- threads: looping versions live in LnVim/octo_threads.lua
+						next_thread = "<Plug>(octo-next-thread)", prev_thread = "<Plug>(octo-prev-thread)",
+						select_next_entry = "`q", select_prev_entry = "~q",
+						select_last_entry = "`Q", select_first_entry = "~Q",
+						select_next_unviewed_entry = "`u", select_prev_unviewed_entry = "~u",
+						stack_up = "`s", stack_down = "~s",
+						next_step = "`s", prev_step = "~s",
+						next_job = "`j", prev_job = "~j",
+					}
+					local sections = {
+						discussion = { "next_comment", "prev_comment" },
+						issue = { "next_comment", "prev_comment" },
+						runs = { "next_step", "prev_step", "next_job", "prev_job" },
+						pull_request = { "next_comment", "prev_comment", "stack_up", "stack_down" },
+						review_thread = { "next_comment", "prev_comment", "select_next_entry", "select_prev_entry",
+							"select_first_entry", "select_last_entry", "select_next_unviewed_entry", "select_prev_unviewed_entry" },
+						review_diff = { "next_thread", "prev_thread", "select_next_entry", "select_prev_entry",
+							"select_first_entry", "select_last_entry", "select_next_unviewed_entry", "select_prev_unviewed_entry" },
+						file_panel = { "select_next_entry", "select_prev_entry", "select_first_entry",
+							"select_last_entry", "select_next_unviewed_entry", "select_prev_unviewed_entry" },
+					}
+					local m = {}
+					for sec, names in pairs(sections) do
+						m[sec] = {}
+						for _, n in ipairs(names) do
+							m[sec][n] = { lhs = nav[n] }
+						end
+					end
+					-- octo leaves these out of the comment/thread window, so \vs fell
+					-- through to visual mode right after writing a comment
+					m.review_thread.submit_review = { lhs = "<localleader>vs", desc = "submit review" }
+					m.review_thread.discard_review = { lhs = "<localleader>vd", desc = "discard review" }
+					m.review_thread.focus_files = { lhs = "<localleader>e", desc = "move focus to changed file panel" }
+					return m
+				end)(),
+			}
+		end,
+		config = function(_, opts)
+			require("octo").setup(opts)
+			-- octo only finds a comment when the cursor is strictly inside its region
+			-- (one line below the start, two above the end), so short comments have
+			-- no line that counts and \cd / reply / edit say "not located at any
+			-- comment". Fall back to any line of the region.
+			local OB = require("octo.model.octo-buffer").OctoBuffer
+			local constants = require("octo.constants")
+			local strict = OB.get_comment_at_line
+			OB.get_comment_at_line = function(self, line)
+				local c = strict(self, line)
+				if c then
+					return c
+				end
+				for _, comment in ipairs(self.commentsMetadata or {}) do
+					local ok, mark = pcall(
+						vim.api.nvim_buf_get_extmark_by_id,
+						self.bufnr,
+						constants.OCTO_COMMENT_NS,
+						comment.extmark,
+						{ details = true }
+					)
+					if ok and mark and mark[1] and mark[3] then
+						local s, e = mark[1] + 1, mark[3].end_row + 1
+						if line >= s and line <= e then
+							comment.bufferStartLine, comment.bufferEndLine = s, e
+							return comment
+						end
+					end
+				end
+			end
+		end,
+		keys = {
+			{ "<leader>gcl", "<cmd>Octo pr list<CR>", desc = "PR: List" },
+			{ "<leader>gcs", "<cmd>Octo search is:pr is:open review-requested:@me<CR>", desc = "PR: Review requested" },
+			{ "<leader>gcc", "<cmd>Octo pr checkout<CR>", desc = "PR: Checkout" },
+			{ "<leader>gco", "<cmd>Octo review browse<CR>", desc = "PR: Open diff + threads (no review)" },
+			{ "<leader>gcr", "<cmd>Octo review start<CR>", desc = "PR: Start review" },
+			{ "<leader>gcR", "<cmd>Octo review resume<CR>", desc = "PR: Resume review" },
+			{ "<leader>gcS", "<cmd>Octo review submit<CR>", desc = "PR: Submit review" },
+			{ "<leader>gcd", "<cmd>Octo review discard<CR>", desc = "PR: Discard review" },
+			{ "<leader>gcb", "<cmd>Octo pr browser<CR>", desc = "PR: Open in browser" },
+		},
+	},
+
+	-- Branch diff viewer (whole-PR side-by-side with file tree)
+	{
+		"sindrets/diffview.nvim",
+		cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory" },
+		-- movement: ` = forward, ~ = back for conflicts (hunks: LnVim/diffnav.lua)
+		opts = function()
+			local a = require("diffview.actions")
+			local conflict = {
+				{ "n", "]x", false },
+				{ "n", "[x", false },
+				{ "n", "`x", a.next_conflict, { desc = "Next conflict" } },
+				{ "n", "~x", a.prev_conflict, { desc = "Prev conflict" } },
+			}
+			return { keymaps = { view = conflict, file_panel = conflict } }
+		end,
+		keys = {
+			{ "<leader>gv", "<cmd>DiffviewOpen<CR>", desc = "Diffview: Working tree" },
+			{
+				"<leader>gV",
+				function()
+					require("LnVim.branchdiff").vs_pr_base()
+				end,
+				desc = "Diffview: Branch vs its PR base (else main)",
+			},
+			{
+				"<leader>gU",
+				function()
+					require("LnVim.branchdiff").vs_upstream()
+				end,
+				desc = "Diffview: Working tree vs remote branch",
+			},
+			{ "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", desc = "Diffview: File history" },
+			{ "<leader>gq", "<cmd>DiffviewClose<CR>", desc = "Diffview: Close" },
+		},
+	},
+
 	-- status line plugin to make it look better
 	{
 		"nvim-lualine/lualine.nvim",
@@ -436,6 +616,26 @@ require("lazy").setup({
 		config = function()
 			-- No real config needed for direnv.vim, it works out of the box
 		end,
+	},
+
+	-- Rendered markdown inside buffers (headings, tables, code, checkboxes).
+	-- Also renders octo PR/issue pages, and the <leader>gcm PR reader.
+	{
+		"MeanderingProgrammer/render-markdown.nvim",
+		ft = { "markdown", "octo" },
+		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+		init = function()
+			-- octo buffers are markdown underneath; let treesitter parse them as such
+			vim.treesitter.language.register("markdown", "octo")
+		end,
+		opts = {
+			file_types = { "markdown", "octo" },
+			render_modes = { "n", "c", "t" },
+			anti_conceal = { enabled = true },
+		},
+		keys = {
+			{ "<leader>mr", "<cmd>RenderMarkdown toggle<CR>", desc = "Markdown: toggle rendering" },
+		},
 	},
 
 	-- Markdown Terminal viewer
