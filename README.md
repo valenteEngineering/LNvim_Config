@@ -12,7 +12,7 @@
 LNvim is a **boutique Neovim configuration**, made by hand one keymap at a time
 from ethically sourced Lua. Every plugin was picked by a real person who looked
 at the README and said "yes, I will need that someday." Some of them have
-since been needed.
+sometimes been used since then... most never again.
 
 It is not a distribution. It has no website, no Discord, and no logo except one
 lentil. It is a config that grew organically, the way a lentil grows: slowly,
