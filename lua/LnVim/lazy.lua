@@ -50,14 +50,18 @@ require("lazy").setup({
 				"bash",
 				"markdown",
 				"markdown_inline",
+				"rust",
+				"toml",
 			})
 
 			-- Enable features per filetype
 			vim.api.nvim_create_autocmd("FileType", {
-				pattern = { "lua", "python", "json", "bash", "markdown" },
+				pattern = { "lua", "python", "json", "bash", "markdown", "rust", "toml" },
 				callback = function()
-					vim.treesitter.start() -- highlighting
-					vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" -- indentation
+					-- pcall: parser may still be installing on a fresh machine
+					if pcall(vim.treesitter.start) then -- highlighting
+						vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" -- indentation
+					end
 				end,
 			})
 		end,

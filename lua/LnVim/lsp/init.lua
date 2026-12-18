@@ -21,12 +21,19 @@ function M.setup()
 		"lua_ls",
 		"pyright",
 		"jsonnet_ls",
+		"rust_analyzer", -- from rustup (`rustup component add rust-analyzer`), not Mason
 	}
+
+	-- Servers that come from somewhere other than Mason (toolchain-matched binaries)
+	local not_from_mason = { rust_analyzer = true }
+	local mason_servers = vim.tbl_filter(function(s)
+		return not not_from_mason[s]
+	end, servers)
 
 	-- 4. Setup Mason to DOWNLOAD the servers
 	require("mason").setup()
 	require("mason-lspconfig").setup({
-		ensure_installed = servers,
+		ensure_installed = mason_servers,
 		-- We enable servers ourselves below; don't auto-enable everything Mason has installed
 		-- (e.g. jdtls / kotlin_language_server pulled in by mason-tool-installer).
 		automatic_enable = false,

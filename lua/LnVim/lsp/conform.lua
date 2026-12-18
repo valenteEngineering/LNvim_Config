@@ -10,6 +10,7 @@ require("conform").setup({
 		jsonnet = { "jsonnetfmt" },
 		cpp = { "clang-format" },
 		c = { "clang-format" },
+		rust = { "rustfmt" },
 	},
 
 	-- RECOMMENDED: Disable format_on_save for large codebases
